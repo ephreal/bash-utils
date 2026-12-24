@@ -1,0 +1,25 @@
+# Maintainer: Ephreal
+
+pkgname="greybel"
+pkgver="1.0.3"
+pkgrel=1
+pkgdesc="Greybel CLI"
+arch=("x86_64")
+url="https://github.com/ayecue/greybel-rs"
+license=('MIT')
+makedepends=('wget')
+download_name="${pkgname}-${pkgver}-x86_64-unknown-linux-gnu"
+source=(
+        "${url}/releases/download/v${pkgver}/${download_name}.tar.gz"
+)
+sha256sums=(
+            '15239a93a006e85af7d591e371cc33acbba67f7c1b2757f6a41cef9a1dfa559f'
+)
+
+package() {
+    # Executable Placement
+    mkdir -p "${pkgdir}/usr/bin"
+    tar -xvf "${download_name}.tar.gz"
+    cp "./${download_name}/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+    chmod +x "${pkgdir}/usr/bin/${pkgname}"
+}
